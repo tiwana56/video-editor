@@ -849,14 +849,14 @@ textarea{min-height:64px}
 /* ===== AUDIT PHASE A (23 Nov): Mobile UI — dashboard, bare touch
    targets, sticky export bar. Sirf IZAFA hai: koi purana control
    ya option nahi hataya gaya. ===== */
-.dash{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 14px}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
 .dash-btn{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 6px;border-radius:10px;border:1px solid #2b3644;background:linear-gradient(180deg,#1b2531,#141c26);color:#e6eef7;font-size:13px;font-weight:700;cursor:pointer;text-align:center;line-height:1.25}
 .dash-btn span{font-size:17px;line-height:1}
 .dash-btn small{display:none}
 .dash-btn:active{transform:scale(.98)}
 .dash-btn.ai{border-color:#5b4a8a;background:linear-gradient(180deg,#241d3d,#181327)}
 .dash-btn.gold{border-color:#8a6d2f;background:linear-gradient(180deg,#2e2510,#1d1807)}
-@media(max-width:700px){.dash{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.dash{grid-template-columns:repeat(3,1fr)}}
 #stickyExportBar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,18,25,.96);border-top:1px solid #2b3644;backdrop-filter:blur(6px)}
 #stickyExportBar button{width:100%;min-height:52px;border:none;border-radius:12px;background:#16a34a;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
 #stickyExportBar button:disabled{background:#334155;color:#94a3b8;cursor:default}
@@ -922,7 +922,7 @@ html #toolsBar button[aria-pressed="true"]{background:var(--gold);border-color:v
   <div class="brand">
     <div class="logo" aria-hidden="true"><img src="data:image/png;base64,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" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:9px;display:block"/></div>
     <div>
-      <h1>ProCut <span>Studio</span> <span id="appVer" style="color:#7ee2a8;font-weight:700;font-size:10.5px;letter-spacing:.02em">Build 01-Dec-226</span></h1>
+      <h1>ProCut <span>Studio</span> <span id="appVer" style="color:#7ee2a8;font-weight:700;font-size:10.5px;letter-spacing:.02em">Build 01-Dec-227</span></h1>
     </div>
   </div>
   <div class="top-actions">
@@ -955,6 +955,7 @@ html #toolsBar button[aria-pressed="true"]{background:var(--gold);border-color:v
   <div class="dash" id="homeDash" aria-label="Home dashboard">
     <button class="dash-btn" id="dashNewVideo" type="button"><span>🎬</span>New Video<small>Import clips</small></button>
     <button class="dash-btn gold" id="dashSlideshow" type="button"><span>🖼️</span>Slideshow<small>Video from photos</small></button>
+    <button class="dash-btn" id="dashClearAll" type="button"><span>🗑️</span>Saaf Karo<small>Nayi video — sab saaf</small></button>
   </div>
 
   <div class="workspace">
@@ -5948,6 +5949,10 @@ function imgTick(){
 }
 window.__editorImg={pos:function(){return imgPos;},seek:function(p){if(activeIsStill()){imgPos=Math.max(0,p||0);drawFrame();updateTransport();}},playing:function(){return imgPlaying;}};
 window.__editor={clips:function(){return clips;},active:function(){return activeClip;},loadClip:function(i){loadClip(i);},renderList:function(){renderClipList();},video:function(){return video;},draw:function(){drawFrame();},fmt:fmt,trimEls:function(){return{start:trimStartEl,end:trimEndEl};},updateTrimLabels:updateTrimLabels,loaded:function(){return state.loaded;}};
+/* BUILD 227 — "Saaf Karo": editor khaali karo (clips + empty state).
+   buildVideo ke splice pattern jaisa — clips replace nahi, sab hat te hain.
+   Undo ke liye pushHistory (purani video Undo se wapas aa sakti hai). */
+window.__editorClearAll=function(){ try{ clips.length=0; activeClip=-1; state.loaded=false; renderClipList(); try{ stageEmpty.classList.remove("hidden"); canvas.classList.add("hidden"); transport.classList.add("hidden"); var ph0=$("transportPlaceholder"); if(ph0) ph0.classList.remove("hidden"); }catch(e){} try{ drawFrame(); }catch(e){} var eb=exportBtn; if(eb) eb.disabled=true; try{ pushHistory(); }catch(e){} }catch(e){} return true; };
 window.__editor.buildWav=function(file,s,e,noise){return buildWavBlob(file,s,e,noise);};
 window.__editor.buildCombinedWav=function(noise){return buildCombinedWavBlob(noise);};
 window.__editor.isExporting=function(){return state.exporting;};
@@ -7156,6 +7161,11 @@ window.__ytMetaSaveFromFields=function(){
     try{ localStorage.setItem("procutYtMeta",JSON.stringify({title:nt||sv.title,desc:nd||sv.desc,keywords:sv.keywords,tags:ng||sv.tags,savedAt:Date.now()})); return true; }catch(e){ return false; }
   }catch(e){ return false; }
 };
+/* BUILD 227 — "Saaf Karo": upload metadata saaf karo (vars + saved + title field).
+   NOTE: Upload tab ke ytUpTitle/ytUpDesc/ytUpTags fields HTML mein maujood
+   hi nahi hain (Build 226 ka __ytMetaSaveFromFields dead refs hain) — is
+   liye title ka asal field source titleText hai, woh bhi saaf hota hai. */
+window.__ytMetaClear=function(){ try{ lastAiText=""; lastAiTitle=""; lastAiThumb=""; lastAiDesc=""; lastAiTags=""; lastAiKeywords=""; }catch(e){} try{ localStorage.removeItem("procutYtMeta"); }catch(e){} try{ var tt=$("titleText"); if(tt) tt.value=""; }catch(e){} try{ window.__ytLastName=""; }catch(e){} return true; };
 function metaParseAi(text,fmt){
   if(fmt==="shorts"){
     var cm=text.match(/CAPTION:\s*([\s\S]*?)(?:\nDESCRIPTION:|$)/i);lastAiTitle=cm?metaTrimTitle100(cm[1]):"";
@@ -9817,7 +9827,7 @@ function fbCollectState(){
   });
 }
 function fbBuildBackup(data){
-  return {format:FB_FORMAT, version:FB_VERSION, appVer:"01-Dec-226", exportedAt:new Date().toISOString(), data:data};
+  return {format:FB_FORMAT, version:FB_VERSION, appVer:"01-Dec-227", exportedAt:new Date().toISOString(), data:data};
 }
 function fbValidateBackup(obj){
   if(!obj || typeof obj!=="object") return "File khaali ya kharab hai.";
@@ -12271,6 +12281,8 @@ var controller=null,cancelled=false,generating=false;
 var wavBlob=null,wavUrl=null,wavDuration=0;
 /* Build 213 — audit fixes: cross-IIFE exports (M04, M06) */
 window.__wavDuration=function(){return wavDuration;};
+/* BUILD 227 — "Saaf Karo": voiceover saaf karo (memory + saved record). */
+window.__voiceClear=function(){ try{ if(wavUrl){ try{ URL.revokeObjectURL(wavUrl); }catch(e){} } wavBlob=null; wavUrl=null; wavDuration=0; var p=$("voPlayer"); if(p){ try{ p.pause(); }catch(e){} try{ p.removeAttribute("src"); }catch(e){} try{ p.load(); }catch(e){} } var rb=$("voResultBox"),re=$("voResultEmpty"); if(rb) rb.classList.add("hidden"); if(re) re.classList.remove("hidden"); var rd=$("voRealDur"),fs=$("voFileSize"); if(rd) rd.textContent=""; if(fs) fs.textContent=""; }catch(e){} try{ voiceDbOpen(function(db){ if(!db) return; try{ var tx=db.transaction(VOICE_STORE,"readwrite"); tx.objectStore(VOICE_STORE).delete(VOICE_KEY); }catch(e){} }); }catch(e){} return true; };
 window.trApplyMethodUI=trApplyMethodUI;
 /* VOICE PERSISTENCE (Build 126) — generated voice IndexedDB mein save hoti hai taake refresh se na mitey (scenes jaisi). */
 var VOICE_DB="procutVoice", VOICE_STORE="voice", VOICE_KEY="current";
@@ -12540,6 +12552,43 @@ applyLang();updateCounts();trApplyMethodUI(); loadVoice(false); voAutoAddInit();
     }catch(e){}
     sync();
   }
+})();
+</script>
+
+<script>
+/* ===== BUILD 227 — "Saaf Karo" button: nayi video ke liye sab saaf.
+   Header mein New Video + Slideshow ke barabar 3rd button (dashClearAll).
+   Sirf user ke confirm par chalta hai — koi auto-clear nahi (na load par,
+   na Plan Scenes par, na Build Video par). Scenes + timeline clips +
+   audio tracks + saved voiceover + upload metadata sab saaf hote hain;
+   script fields (aiMatn / voScript) ko haath nahi lagta. Audio tracks
+   snapshot-modify-restore se hat te hain — logo/overlays reh jate hain. ===== */
+(function(){
+  function $(id){return document.getElementById(id);}
+  function clearAllProject(skipConfirm){
+    try{
+      if(!skipConfirm){
+        try{ if(!window.confirm("Nayi video ke liye sab kuch saaf kar doon?\nScenes, timeline, awaz, title/description/tags — sab hat jayega.\nYe wapas nahi aayega.")) return false; }catch(e){ return false; }
+      }
+      var nSc=0,nCl=0,nAu=0;
+      try{ nSc=(window.__scenes&&window.__scenes())?window.__scenes().length:0; }catch(e){}
+      try{ var ed=window.__editor; nCl=(ed&&ed.clips)?ed.clips().length:0; }catch(e){}
+      try{ nAu=(window.__tlSnapshot?window.__tlSnapshot().audios.length:0); }catch(e){}
+      try{ if(typeof window.__scenesClearAll==="function") window.__scenesClearAll(); }catch(e){}
+      try{ if(typeof window.__editorClearAll==="function") window.__editorClearAll(); }catch(e){}
+      try{ if(typeof window.__tlSnapshot==="function"&&typeof window.__tlRestore==="function"){ var snap=window.__tlSnapshot(); snap.audios=[]; snap.mergeId=null; snap.replaceId=null; snap.origMuted=false; window.__tlRestore(snap); } }catch(e){}
+      try{ if(typeof window.__voiceClear==="function") window.__voiceClear(); }catch(e){}
+      try{ localStorage.removeItem("procutVoiceSaved"); }catch(e){}
+      try{ if(typeof window.__ytMetaClear==="function") window.__ytMetaClear(); }catch(e){}
+      try{ window.__ytLastBlob=null; }catch(e){}
+      try{ var ub=$("ytUploadBtn"); if(ub) ub.disabled=true; }catch(e){}
+      try{ var s=$("sceneStatus"); if(s) s.textContent="Sab saaf ho gaya ✔ ("+nSc+" scenes, "+nCl+" clips, "+nAu+" audio tracks) — nayi video ke liye script paste karein, phir Plan Scenes."; }catch(e){}
+      return true;
+    }catch(e){ return false; }
+  }
+  window.__clearAllProject=clearAllProject;
+  var cl=$("dashClearAll");
+  if(cl) cl.addEventListener("click",function(){ clearAllProject(false); });
 })();
 </script>
 
@@ -13037,7 +13086,7 @@ function tryV6(){
   +"html.v3 #v3DrawerN nav.app-nav{display:flex!important;flex-direction:column!important;gap:8px!important;order:0!important;position:static!important;border:0!important;padding:0!important;overflow:visible!important;background:transparent!important}"
   +"html.v3 #v3DrawerN nav.app-nav .nav-btn{flex:none!important;width:100%!important;min-width:0!important;min-height:48px!important;font-size:14px!important;flex-direction:row!important;gap:10px!important;justify-content:flex-start!important;padding:10px 12px!important}"
   +"html.v3 #v3DrawerN nav.app-nav .nav-btn .nav-ico{font-size:19px!important}"
-  +"html.v3 #dashNewVideo,html.v3 #dashSlideshow{min-height:34px!important;padding:5px 8px!important;font-size:12.5px!important}"
+  +"html.v3 #dashNewVideo,html.v3 #dashSlideshow,html.v3 #dashClearAll{min-height:34px!important;padding:5px 8px!important;font-size:12.5px!important}"
   +"html.v3 #homeDash{margin-bottom:8px!important;gap:8px!important}"
   +"}";
   document.head.appendChild(css);
@@ -14823,6 +14872,10 @@ window.__planScenes=planScenes;
 window.__thumbCharRefs={url:charRefUrlForId,url512:charRefUrl512ForId,name:charRefName,libRefs:libRefs};
 try{ var sb=document.getElementById("sceneStatus"); if(sb && !sb.textContent) sb.textContent="✔ Scene system ready — script Voice Over ya AI Title mein dein, phir Plan Scenes dabayein."; }catch(e){}
 window.__scenes=function(){ return scenes; };
+/* BUILD 227 — "Saaf Karo": scenes saaf karo (list + saved draft).
+   saveScenes khaali scenes par early-return karta hai, is liye draft
+   record seedha delete karna parta hai. */
+window.__scenesClearAll=function(){ try{ scenes.length=0; renderScenes(); try{ if(typeof renderSceneImgGrid==="function") renderSceneImgGrid(); }catch(e){} }catch(e){} try{ sceneDbOpen(function(db){ if(!db) return; try{ var tx=db.transaction(SCENE_STORE,"readwrite"); tx.objectStore(SCENE_STORE).delete(SCENE_KEY); }catch(e){} }); }catch(e){} return true; };
 window.__sceneAnchor=function(){ return anchorIdx; };
 })();
 </script>
